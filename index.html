@@ -321,6 +321,26 @@
 			}
 			#map-counter { font-size: 12px; font-weight: 800; opacity: 0.6; }
 
+/* ── Map tooltip ── */
+#map-tip {
+	position: fixed;
+	z-index: 1000;
+	pointer-events: none;
+	max-width: 220px;
+	padding: 8px 12px;
+	background: #0f0f1a;
+	color: #ffffff;
+	border: 1px solid rgba(255,255,255,0.25);
+	border-radius: 10px;
+	font-size: 12px;
+	line-height: 1.4;
+	box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+	opacity: 0;
+	transition: opacity 0.12s;
+}
+#map-tip.show { opacity: 1; }
+#map-tip strong { color: #ffe066; }
+
 /* ── Next trip picker ── */
 .next-trip-btn {
 	appearance: none;
@@ -445,7 +465,7 @@
 
 				<!-- ─────────────────────────────────────────
 				     PANEL 5 · Not So Fun Facts
-				     ───────────────────────────────────────── -->
+				     ───────────────────────────────────────── 
 				<section class="panel" id="facts">
 					<div class="intro">
 						<h2 class="major">🥱 "Not So Fun" Facts</h2>
@@ -454,7 +474,7 @@
 					<div class="inner">
 						<ul class="fact-list" id="facts-list"></ul>
 					</div>
-				</section>
+				</section> -->
 
 				<!-- ─────────────────────────────────────────
 				     PANEL 6 · Travel Map
@@ -563,7 +583,7 @@
 			document.querySelectorAll('.t-fill').forEach(b => b.style.width = b.dataset.w);
 		}, 400);
 
-		// ── Facts ───────────────────────────────────────────
+		/* // ── Facts ───────────────────────────────────────────
 		const facts = [
 			{ icon: '💡', text: 'My best ideas happen between the hours of 1am and 5am.' },
 			{ icon: '🌊', text: 'Being on the water is my happy place.' },
@@ -573,7 +593,7 @@
 		const fl = document.getElementById('facts-list');
 		facts.forEach(f => {
 			fl.innerHTML += `<li><span class="fact-icon">${f.icon}</span>${f.text}</li>`;
-		});
+		}); */
 
 		// ── Map ─────────────────────────────────────────────
 		(function() {
@@ -673,6 +693,64 @@
 				}
 			}
 			document.getElementById('next-trip-btn').addEventListener('click', pickNextTrip);
+
+			const quips = {
+				MT: "Home base. Big sky, bigger distances.",
+				MI: "Where I'm from. Yes, I will point at my hand.",
+				WI: "Cheese was probably involved.",
+				IN: "Crossroads of America, as it keeps telling everyone.",
+				OH: "Yes, it exists. Yes, I checked.",
+				WV: "Country roads, as legally required to say.",
+				DC: "Not a state. Counts anyway.",
+				FL: "No further comment.",
+				TX: "Everything is big, including the drive.",
+				NV: "Allegedly.",
+				WA: "Rain, coffee, repeat.",
+				OR: "Visited. Survived. Gas stations remain a mystery."
+			};
+			const tip = document.createElement('div');
+			tip.id = 'map-tip';
+			document.body.appendChild(tip);
+			let tipTimer = null;
+
+			function hideTip() { tip.classList.remove('show'); }
+
+			function showTip(a, e) {
+				const st = states.find(function (s) { return s.a === a; });
+				if (!st) return;
+				const status = stateMap[a];
+				let q;
+				if (status === 'visited') q = quips[a] || "Been there. Have the gas receipts.";
+				else if (status === 'wishlist') q = "On the list. Gas money pending.";
+				else if (a === 'HI' || a === 'AK') q = "Not a road trip. Probably.";
+				else q = "Not yet. Give me time and a tank of gas.";
+				tip.innerHTML = '<strong>' + st.n + '</strong><br>' + q;
+				moveTip(e);
+				tip.classList.add('show');
+				clearTimeout(tipTimer);
+				if (window.matchMedia('(hover: none)').matches) tipTimer = setTimeout(hideTip, 3000);
+			}
+
+			function moveTip(e) {
+				let x = e.clientX + 14;
+				let y = e.clientY + 16;
+				if (x + tip.offsetWidth > window.innerWidth - 8) x = e.clientX - tip.offsetWidth - 14;
+				if (y + tip.offsetHeight > window.innerHeight - 8) y = e.clientY - tip.offsetHeight - 16;
+				tip.style.left = Math.max(8, x) + 'px';
+				tip.style.top = Math.max(8, y) + 'px';
+			}
+
+			const mapEl = document.getElementById('us-map');
+			mapEl.addEventListener('mouseover', function (e) {
+				const t = e.target.closest('[id^="tile-"]');
+				if (!t) { hideTip(); return; }
+				if (t.hasAttribute('title')) t.removeAttribute('title');
+				showTip(t.id.slice(5), e);
+			});
+			mapEl.addEventListener('mousemove', function (e) {
+				if (tip.classList.contains('show')) moveTip(e);
+			});
+			mapEl.addEventListener('mouseleave', hideTip);
 
 			const grid = document.getElementById('us-map');
 			const lookup = {};
