@@ -85,7 +85,22 @@
 			}
 			.button.primary.color1:hover { background-color: #5aa0e8 !important; }
 
-			/* ── Contact icons ── */
+			/* ── Say hi button ── */
+.say-hi-btn {
+	display: inline-block;
+	margin-bottom: 1.5em;
+	padding: 0.8em 1.8em;
+	border-radius: 999px;
+	background: #ff6eb4;
+	color: #0f0f1a !important;
+	font-weight: 800;
+	text-decoration: none;
+	border-bottom: none !important;
+	transition: transform 0.25s ease, background 0.2s;
+}
+.say-hi-btn.tamed { background: #6ee7b7; }
+
+/* ── Contact icons ── */
 			.contact-icons.color1 > li::before { color: #4a90d9 !important; }
 			.contact-icons.color1 > li > a { color: rgba(255,255,255,0.75) !important; }
 			.contact-icons.color1 > li > a:hover { color: #4a90d9 !important; }
@@ -171,7 +186,23 @@
 				max-width: 60%;
 			}
 
-			/* ── Skills panel background image ── */
+			/* ── Trait excuses ── */
+.trait-row { cursor: pointer; }
+.trait-excuse {
+	max-height: 0;
+	overflow: hidden;
+	font-size: 0.8em;
+	font-style: italic;
+	opacity: 0;
+	transition: max-height 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
+}
+.trait-row.open .trait-excuse {
+	max-height: 80px;
+	opacity: 0.9;
+	margin-top: 6px;
+}
+
+/* ── Skills panel background image ── */
 			#skills {
 				background-image: url('images/02.jpg');
 				background-size: cover;
@@ -226,7 +257,17 @@
 				line-height: 1.3;
 			}
 
-			/* ── Facts list ── */
+			/* ── Skill card flip ── */
+.skill-card { cursor: pointer; min-height: 96px; user-select: none; }
+.skill-card .sk-review { display: none; font-size: 0.78em; font-weight: 700; line-height: 1.4; }
+.skill-card.flipped { background: rgba(255,110,180,0.22); border-color: rgba(255,110,180,0.6); }
+.skill-card.flipped .sk-icon,
+.skill-card.flipped .sk-label { display: none; }
+.skill-card.flipped .sk-review { display: block; }
+.skill-card.flip-anim { animation: skFlip 0.35s ease; }
+@keyframes skFlip { from { transform: rotateY(90deg); } to { transform: rotateY(0); } }
+
+/* ── Facts list ── */
 			.fact-list { list-style: none; padding: 0; margin: 0; }
 			.fact-list li {
 				display: flex;
@@ -279,6 +320,39 @@
 				flex-shrink: 0;
 			}
 			#map-counter { font-size: 12px; font-weight: 800; opacity: 0.6; }
+
+/* ── Next trip picker ── */
+.next-trip-btn {
+	appearance: none;
+	background: #ffe066;
+	color: #0f0f1a;
+	border: none;
+	border-radius: 999px;
+	padding: 0.7em 1.5em;
+	height: auto;
+	line-height: 1.2;
+	letter-spacing: normal;
+	text-transform: none;
+	font-size: 0.8em;
+	font-weight: 800;
+	cursor: pointer;
+	margin-bottom: 10px;
+	box-shadow: none;
+	transition: transform 0.15s;
+}
+.next-trip-btn:hover { transform: scale(1.05); }
+#next-trip-result {
+	font-size: 0.9em;
+	font-weight: 700;
+	min-height: 1.4em;
+	margin-bottom: 12px;
+	color: #ffe066 !important;
+}
+.trip-pick { animation: tilePulse 0.8s ease 3; z-index: 2; position: relative; }
+@keyframes tilePulse {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.45); box-shadow: 0 0 18px #ffffff; }
+}
 			.map-hint { font-size: 11px; opacity: 0.5; font-weight: 600; margin-bottom: 12px; }
 		</style>
 	</head>
@@ -298,13 +372,15 @@
 						<h1 class="major">Well...<br />This is Awkward.</h1>
 						<div class="loading-pill">
 							<div class="dot"></div>
-							You weren't supposed to find me...but since you're here
+							You weren't supposed to find this...but since you're here
 						</div>
-						<p>Welcome to my hidden corner of the internet 🫧 I guess this is where I introduce myself.<br />
-						I'm <strong>Caitlin</strong> Allegedly, an adult. I build apps that go nowhere, spend money I don’t have, and am late to everything.
-						<strong>Full-time chaos navigator. Part-time liability.</strong></p>
+						<p>I'm <strong>Caitlin</strong>, and welcome to my hidden corner of the internet 🫧
+							I build apps that go nowhere, spend money I don’t have, and am late to literally everything. <br>
+							If you thought this page belonged to someone stable, on time and has the secret to life, I'm so sorry to disappoint; but take a look around anyway. Since you're here, and all.
+						</p>
 						<ul class="actions">
-							<li><a href="#about" class="button primary color1 circle icon solid fa-angle-right">Next</a></li>
+							<li><button type="button" id="awkward-btn" class="button">Make it less awkward</button></li>
+								<li><a href="#about" class="button primary color1 circle icon solid fa-angle-right">Next</a></li>
 						</ul>
 					</div>
 					<div class="image filtered span-1-75" data-position="25% 25%">
@@ -314,7 +390,7 @@
 
 				<!-- ─────────────────────────────────────────
 				     PANEL 2 · About Me (Spotlight)
-				     ───────────────────────────────────────── -->
+				     ───────────────────────────────────────── 
 				<section class="panel spotlight medium right" id="about">
 					<div class="content span-7">
 						<h2 class="major">A Little About Me 🌹</h2>
@@ -329,7 +405,7 @@
 					<div class="image filtered tinted" data-position="top left">
 						<img src="images/pic02.jpg" alt="" />
 					</div>
-				</section>
+				</section> -->
 
 				<!-- ─────────────────────────────────────────
 				     PANEL 3 · Skills (Icon Grid)
@@ -407,6 +483,8 @@
 							<div id="map-counter">0 / 51 visited</div>
 						</div>
 						<p class="map-hint">Click a state to mark visited → wishlist → unvisited.</p>
+						<button type="button" id="next-trip-btn" class="next-trip-btn">🎲 Pick my next trip</button>
+						<p id="next-trip-result"></p>
 						<div id="us-map"></div>
 					</div>
 				</section>
@@ -422,6 +500,7 @@
 					</div>
 					<div class="inner columns divided">
 						<div class="span-1-5">
+							<a href="mailto:akkermancaitlin@gmail.com" id="say-hi-btn" class="say-hi-btn">Say hi 👋</a>
 							<ul class="contact-icons color1">
 								<li class="icon solid fa-envelope">
 									<a href="mailto:akkermancaitlin@gmail.com">akkermancaitlin@gmail.com</a>
@@ -562,6 +641,39 @@
 				el.style.boxShadow    = s.shadow;
 			}
 
+			function pickNextTrip() {
+				const out = document.getElementById('next-trip-result');
+				const wishlist = states.filter(function (s) { return stateMap[s.a] === 'wishlist'; });
+				const unvisited = states.filter(function (s) { return stateMap[s.a] === 'none'; });
+				const pool = wishlist.length ? wishlist : unvisited;
+
+				if (!pool.length) {
+					out.textContent = "You have been everywhere. Show-off.";
+					return;
+				}
+
+				const pick = pool[Math.floor(Math.random() * pool.length)];
+				const lines = [
+					"Next stop: " + pick.n + ". Pack snacks.",
+					"The universe says " + pick.n + ". Your wallet disagrees.",
+					pick.n + ". Bring a charger and questionable financial judgment.",
+					"Pointing at " + pick.n + ". No further questions."
+				];
+				let msg = lines[Math.floor(Math.random() * lines.length)];
+				if (pick.a === 'HI' || pick.a === 'AK') {
+					msg = pick.n + ". Not exactly a road trip, but bold.";
+				}
+				out.textContent = msg;
+
+				document.querySelectorAll('.trip-pick').forEach(function (t) { t.classList.remove('trip-pick'); });
+				const tile = document.getElementById('tile-' + pick.a);
+				if (tile) {
+					tile.classList.add('trip-pick');
+					setTimeout(function () { tile.classList.remove('trip-pick'); }, 2600);
+				}
+			}
+			document.getElementById('next-trip-btn').addEventListener('click', pickNextTrip);
+
 			const grid = document.getElementById('us-map');
 			const lookup = {};
 			states.forEach(s => { lookup[s.r + '-' + s.c] = s; });
@@ -595,5 +707,161 @@
 		})();
 		</script>
 
-	</body>
+	<script>
+(function () {
+  const reviews = {
+    "App Creation": "Builds apps. Finishing them is a separate skill.",
+    "Time Management": "Allegedly exists.",
+    "Spending Money": "Olympic level. Gold medal, no savings.",
+    "Complaining": "Professional. Available for consultation.",
+    "Procrastination": "I'll tell you about it later.",
+    "People Person": "Great with people, from a safe distance.",
+    "Overthinking": "Already thought about this answer 14 times.",
+    "Tax Professional": "Will find you a refund. Cannot find my own receipts.",
+    "Decision Making": "Ask me again tomorrow."
+  };
+
+  document.querySelectorAll(".skill-card").forEach(function (card) {
+    const label = card.querySelector(".sk-label").textContent.trim();
+    const review = document.createElement("span");
+    review.className = "sk-review";
+    review.textContent = reviews[label] || "No comment.";
+    card.appendChild(review);
+
+    card.addEventListener("click", function () {
+      card.classList.remove("flip-anim");
+      void card.offsetWidth;
+      card.classList.toggle("flipped");
+      card.classList.add("flip-anim");
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("say-hi-btn");
+  if (!btn) return;
+  var dodges = 0;
+  var messages = ["Too slow 😏", "Almost... 😬"];
+
+  btn.addEventListener("pointerenter", function () {
+    if (dodges >= 2) return;
+
+    var dx = (Math.random() * 160 - 80) + (Math.random() < 0.5 ? -50 : 50);
+    var dy = Math.random() * 60 - 30;
+
+    // keep the button on screen
+    btn.style.transform = "translate(" + dx + "px, " + dy + "px)";
+    var r = btn.getBoundingClientRect();
+    if (r.left < 8 || r.right > window.innerWidth - 8) {
+      dx = -dx;
+      btn.style.transform = "translate(" + dx + "px, " + dy + "px)";
+    }
+
+    btn.textContent = messages[dodges];
+    dodges++;
+
+    if (dodges >= 2) {
+      setTimeout(function () {
+        btn.textContent = "Okay fine. Say hi 💌";
+        btn.classList.add("tamed");
+      }, 900);
+    }
+  });
+})();
+</script>
+<script>
+(function () {
+  var excuses = {
+    "Sarcasm": "I'm not being sarcastic. Oh wait, I totally am.",
+    "Sense of Humor": "The missing 15 points are jokes that only landed in my head.",
+    "Patience": "It was 60 before you got here.",
+    "Creativity": "Used it all up on apps nobody asked for.",
+    "Music Taste": "The missing point is a guilty pleasure playlist. We do not discuss it."
+  };
+
+  var traitsBox = document.getElementById("traits");
+  if (!traitsBox) return;
+
+  var hint = document.createElement("p");
+  hint.className = "map-hint";
+  hint.textContent = "Click a trait for an explanation.";
+  traitsBox.parentNode.insertBefore(hint, traitsBox);
+
+  traitsBox.querySelectorAll(".trait-row").forEach(function (row) {
+    var name = row.querySelector(".trait-name-row span").textContent.trim();
+    var excuse = document.createElement("div");
+    excuse.className = "trait-excuse";
+    excuse.textContent = excuses[name] || "No excuse. I'm as surprised as you are.";
+    row.appendChild(excuse);
+
+    row.addEventListener("click", function () {
+      row.classList.toggle("open");
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("awkward-btn");
+  var title = document.querySelector(".panel.banner h1.major");
+  var pill = document.querySelector(".panel.banner .loading-pill");
+  if (!btn || !title || !pill) return;
+
+  var node = null;
+  for (var i = 0; i < pill.childNodes.length; i++) {
+    var n = pill.childNodes[i];
+    if (n.nodeType === 3 && n.nodeValue.trim() !== "") { node = n; break; }
+  }
+  if (!node) return;
+
+  var original = { title: title.innerHTML, pill: node.nodeValue, btn: btn.textContent };
+  var level = 0;
+
+  var steps = [
+    { title: "Well...<br />This is Awk-Awkward.",
+      pill: " Okay, that made it worse. ",
+      btn: "Try again" },
+    { title: "Well... well...<br />This is Awk-Awk-Awkward.",
+      pill: " I am now sweating. ",
+      btn: "Please stop me" },
+    { title: "Well... well... well...<br />Th-this is A-A-Awkward.",
+      pill: " Nobody here is okay. ",
+      btn: "One more time?" },
+    { title: "...<br />This is Awkward.",
+      pill: " I will now stand here quietly. ",
+      btn: "Start over" }
+  ];
+
+  function shake() {
+    if (!title.animate) return;
+    title.animate(
+      [
+        { transform: "translateX(0)" },
+        { transform: "translateX(-6px)" },
+        { transform: "translateX(6px)" },
+        { transform: "translateX(-3px)" },
+        { transform: "translateX(0)" }
+      ],
+      { duration: 400, easing: "ease-in-out" }
+    );
+  }
+
+  btn.addEventListener("click", function () {
+    if (level < steps.length) {
+      title.innerHTML = steps[level].title;
+      node.nodeValue = steps[level].pill;
+      btn.textContent = steps[level].btn;
+      level++;
+      shake();
+    } else {
+      title.innerHTML = original.title;
+      node.nodeValue = original.pill;
+      btn.textContent = original.btn;
+      level = 0;
+    }
+  });
+})();
+</script>
+</body>
 </html>
