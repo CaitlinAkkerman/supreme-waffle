@@ -1,327 +1,358 @@
-<!DOCTYPE HTML>
-<!--
-	Ethereal by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-	Content: Caitlin Akkerman's personal page
--->
-<html>
-	<head>
-		<title>Loading Personality...Please Wait.</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<style>
-			/* ════════════════════════════════════════
-			   DARK COLOUR SCHEME OVERRIDE
-			   ════════════════════════════════════════ */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Well... This Is Awkward.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Righteous&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════
+   BASE
+   ════════════════════════════════════════════ */
+:root {
+	--pink: #ff2bd6;
+	--lime: #c6ff00;
+	--cyan: #00f0ff;
+	--orange: #ff7a00;
+	--violet: #8a2be2;
+	--yellow: #fff200;
+	--red: #ff1744;
+	--card: rgba(14, 0, 32, 0.92);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #0b0014; scroll-behavior: smooth; }
+body {
+	font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	color: #ffffff;
+	line-height: 1.65;
+	min-height: 100vh;
+	overflow-x: hidden;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; }
 
-			/* ── Page & default panel background ── */
-			body { background-color: #0f0f17 !important; }
+/* Drifting colour clouds behind everything */
+body::before {
+	content: "";
+	position: fixed;
+	inset: -20%;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(40% 40% at 20% 25%, rgba(255, 43, 214, 0.45), transparent 70%),
+		radial-gradient(35% 35% at 80% 20%, rgba(0, 240, 255, 0.35), transparent 70%),
+		radial-gradient(45% 45% at 70% 80%, rgba(138, 43, 226, 0.45), transparent 70%),
+		radial-gradient(30% 30% at 25% 80%, rgba(198, 255, 0, 0.25), transparent 70%);
+	animation: drift 40s ease-in-out infinite alternate;
+}
 
-			/* Default (no-color) panel → dark charcoal */
-			.panel {
-				background-color: #1a1a2e !important;
-				background-image: none !important;
-			}
-			.panel p, .panel li { color: rgba(255,255,255,0.75); }
-			.panel h1, .panel h2, .panel h3,
-			.panel h1.major, .panel h2.major { color: #fff; }
-			.panel hr { border-color: rgba(255,255,255,0.15); }
+/* ════════════════════════════════════════════
+   KEYFRAMES (all slow: nothing flashes)
+   ════════════════════════════════════════════ */
+@keyframes drift {
+	from { transform: translate3d(0, 0, 0) rotate(0deg); }
+	to   { transform: translate3d(4%, 3%, 0) rotate(12deg); }
+}
+@keyframes acidShift {
+	0%   { background-position: 0% 50%; }
+	50%  { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+@keyframes ringShift {
+	0%   { background-position: 0 0, 0% 50%; }
+	50%  { background-position: 0 0, 100% 50%; }
+	100% { background-position: 0 0, 0% 50%; }
+}
+@keyframes acidHue {
+	from { filter: hue-rotate(0deg) saturate(1.5); }
+	to   { filter: hue-rotate(360deg) saturate(1.5); }
+}
+@keyframes slabMorph {
+	0%, 100% { border-radius: 40px 26px 44px 30px / 30px 44px 26px 40px; }
+	50%      { border-radius: 28px 42px 30px 44px / 44px 28px 42px 28px; }
+}
+@keyframes blobMorph {
+	0%, 100% { border-radius: 28% 22% 30% 24% / 24% 30% 22% 28%; }
+	33%      { border-radius: 22% 30% 24% 30% / 30% 22% 30% 22%; }
+	66%      { border-radius: 30% 24% 22% 28% / 22% 28% 30% 24%; }
+}
+@keyframes photoMorph {
+	0%, 100% { border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%; }
+	50%      { border-radius: 45% 55% 52% 48% / 55% 45% 55% 45%; }
+}
+@keyframes pulse {
+	0%, 100% { opacity: 1; transform: scale(1); }
+	50%      { opacity: 0.5; transform: scale(0.7); }
+}
+@keyframes skFlip {
+	from { transform: rotateY(90deg); }
+	to   { transform: rotateY(0); }
+}
+@keyframes tilePulse {
+	0%, 100% { transform: scale(1); }
+	50%      { transform: scale(1.45); box-shadow: 0 0 18px #ffffff; }
+}
 
-			/* ── Banner panel (hero) ── */
-			.panel.banner {
-				background-image: url('images/overlay.png'),
-					linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
-				background-color: #16213e !important;
-			}
-
-			/* ── color1 → deep navy (Skills) ── */
-			.panel.color1,
-			.intro.color1 {
-				background-image: url('images/overlay.png'),
-					linear-gradient(135deg, #0d2137 20%, #1a3a5c 100%) !important;
-				background-color: #0d2137 !important;
-			}
-
-			/* ── color2 → deep emerald (Facts intro) ── */
-			.panel.color2, .intro.color2 {
-				background-image: url('images/overlay.png'),
-					linear-gradient(135deg, #0d3327 20%, #1a5c40 100%) !important;
-				background-color: #0d3327 !important;
-			}
-
-			/* ── color3 → deep burgundy (Red Flags intro) ── */
-			.panel.color3, .intro.color3 {
-				background-image: url('images/overlay.png'),
-					linear-gradient(135deg, #2d1a2e 20%, #4a1942 100%) !important;
-				background-color: #2d1a2e !important;
-			}
-
-			/* ── color4 → deep indigo (Contact) ── */
-			.panel.color4, .intro.color4 {
-				background-image: url('images/overlay.png'),
-					linear-gradient(135deg, #1a1a3e 20%, #252560 100%) !important;
-				background-color: #1a1a3e !important;
-			}
-			.panel.color4-alt {
-				background-color: #13132a !important;
-				background-image: none !important;
-			}
-
-			/* ── Spotlight panels ── */
-			.panel.spotlight {
-				background-color: #12121e !important;
-				background-image: none !important;
-			}
-
-			/* ── Primary button ── */
-			.button.primary.color1 {
-				background-color: #4a90d9 !important;
-				color: #fff !important;
-				box-shadow: none !important;
-			}
-			.button.primary.color1:hover { background-color: #5aa0e8 !important; }
-
-			/* ── Say hi button ── */
-.say-hi-btn {
-	display: inline-block;
-	margin-bottom: 1.5em;
-	padding: 0.8em 1.8em;
+/* ════════════════════════════════════════════
+   NAV
+   ════════════════════════════════════════════ */
+.nav {
+	position: sticky;
+	top: 10px;
+	z-index: 60;
+	display: flex;
+	justify-content: center;
+	padding: 10px 12px 0;
+}
+.nav ul {
+	display: flex;
+	gap: 4px;
+	list-style: none;
+	padding: 5px 8px;
+	max-width: 100%;
+	overflow-x: auto;
 	border-radius: 999px;
-	background: #ff6eb4;
-	color: #0f0f1a !important;
+	background: rgba(14, 0, 32, 0.88);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	border: 2px solid rgba(255, 255, 255, 0.28);
+	box-shadow: 4px 4px 0 var(--pink);
+}
+.nav a {
+	display: block;
+	padding: 0.45rem 0.95rem;
+	border-radius: 999px;
 	font-weight: 800;
+	font-size: 0.85rem;
 	text-decoration: none;
-	border-bottom: none !important;
-	transition: transform 0.25s ease, background 0.2s;
+	white-space: nowrap;
+	transition: background 0.2s, color 0.2s;
 }
-.say-hi-btn.tamed { background: #6ee7b7; }
-
-/* ── Contact icons ── */
-			.contact-icons.color1 > li::before { color: #4a90d9 !important; }
-			.contact-icons.color1 > li > a { color: rgba(255,255,255,0.75) !important; }
-			.contact-icons.color1 > li > a:hover { color: #4a90d9 !important; }
-
-			/* ── Copyright ── */
-			.copyright { color: rgba(255,255,255,0.35) !important; }
-			.copyright a { color: rgba(255,255,255,0.55) !important; }
-
-			/* ── Map legend ── */
-			.legend-item, #map-counter, .map-hint {
-				color: rgba(255,255,255,0.75);
-			}
-
-			/* ── Section separation ── */
-			#redflags {
-				background-color: #1a1025 !important;
-				border-top: 2px solid rgba(255,80,120,0.3) !important;
-			}
-			#facts {
-				background-color: #0f1a1a !important;
-				border-top: 2px solid rgba(94,240,232,0.3) !important;
-			}
-			#map {
-				background-color: #141420 !important;
-				border-top: 2px solid rgba(192,132,252,0.3) !important;
-			}
-
-			/* ── Loading pill ── */
-			.loading-pill {
-				display: inline-flex;
-				align-items: center;
-				gap: 8px;
-				background: rgba(255,255,255,0.1);
-				border: 1px solid rgba(255,255,255,0.25);
-				border-radius: 20px;
-				padding: 6px 16px;
-				font-size: 0.78em;
-				font-weight: 700;
-				letter-spacing: 0.06em;
-				margin-bottom: 1.4em;
-				text-transform: uppercase;
-			}
-			.dot {
-				width: 8px;
-				height: 8px;
-				border-radius: 50%;
-				background: #6ee7b7;
-				animation: pulse 1.5s infinite;
-				flex-shrink: 0;
-			}
-			@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-
-			/* ── Trait bars ── */
-			.trait-row { margin-bottom: 20px; }
-			.trait-name-row {
-				display: flex;
-				justify-content: space-between;
-				margin-bottom: 7px;
-				font-size: 1em;
-				font-weight: 700;
-				color: rgba(255,255,255,0.85);
-			}
-			.t-bar {
-				height: 10px;
-				background: rgba(255,255,255,0.15);
-				border-radius: 5px;
-				overflow: hidden;
-			}
-			.t-fill {
-				height: 100%;
-				border-radius: 5px;
-				width: 0;
-				transition: width 1.2s ease;
-			}
-
-			/* ── Red Flags panel ── */
-			#redflags .intro h2,
-			#redflags .intro p,
-			#redflags .inner {
-				color: rgba(255,255,255,0.85) !important;
-			}
-			#traits {
-				max-width: 60%;
-			}
-
-			/* ── Trait excuses ── */
-.trait-row { cursor: pointer; }
-.trait-excuse {
-	max-height: 0;
-	overflow: hidden;
-	font-size: 0.8em;
-	font-style: italic;
-	opacity: 0;
-	transition: max-height 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
-}
-.trait-row.open .trait-excuse {
-	max-height: 80px;
-	opacity: 0.9;
-	margin-top: 6px;
+.nav a:hover,
+.nav a:focus-visible {
+	background: linear-gradient(90deg, var(--yellow), var(--pink));
+	color: #000000;
+	outline: none;
 }
 
-/* ── Skills panel background image ── */
-			#skills {
-				background-image: url('images/02.jpg');
-				background-size: cover;
-				background-position: center;
-				position: relative;
-			}
-			#skills::before {
-				content: '';
-				position: absolute;
-				inset: 0;
-				background: rgba(0,0,0,0.35);
-			}
-			#skills .intro,
-			#skills .inner {
-				position: relative;
-				z-index: 1;
-			}
+/* ════════════════════════════════════════════
+   SECTIONS ("slabs"): floating, tilted, rainbow-ringed
+   ════════════════════════════════════════════ */
+main { max-width: 980px; margin: 0 auto; padding: 0.5rem 1.25rem 5rem; }
 
-			/* ── Skill cards ── */
-			.skill-grid {
-				display: grid;
-				grid-template-columns: repeat(3, 1fr);
-				gap: 14px;
-				margin-top: 8px;
-			}
-			.skill-card {
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				justify-content: center;
-				gap: 8px;
-				padding: 16px 10px;
-				border-radius: 10px;
-				background: rgba(255,255,255,0.08);
-				border: 1px solid rgba(255,255,255,0.15);
-				text-align: center;
-				transition: background 0.2s, transform 0.15s;
-			}
-			.skill-card:hover {
-				background: rgba(255,255,255,0.14);
-				transform: translateY(-2px);
-			}
-			.skill-card .sk-icon {
-				font-size: 1.6em;
-			}
-			.skill-card .sk-label {
-				font-size: 0.72em;
-				font-weight: 800;
-				letter-spacing: 0.04em;
-				text-transform: uppercase;
-				opacity: 0.9;
-				line-height: 1.3;
-			}
+.slab {
+	--ring: linear-gradient(120deg, #ff2bd6, #ff7a00, #fff200, #c6ff00, #00f0ff, #8a2be2, #ff2bd6);
+	position: relative;
+	margin: 3.5rem 0;
+	padding: clamp(1.8rem, 4vw, 3rem);
+	border: 5px solid transparent;
+	border-radius: 40px 26px 44px 30px / 30px 44px 26px 40px;
+	background:
+		linear-gradient(var(--card), var(--card)) padding-box,
+		var(--ring) border-box;
+	background-size: 100% 100%, 400% 400%;
+	box-shadow: 8px 8px 0 rgba(255, 43, 214, 0.55), 16px 16px 0 rgba(0, 240, 255, 0.35);
+	animation: ringShift 18s ease infinite, slabMorph 16s ease-in-out infinite;
+	scroll-margin-top: 5rem;
+}
+.slab:nth-of-type(odd)  { transform: rotate(-0.6deg); }
+.slab:nth-of-type(even) { transform: rotate(0.6deg); }
 
-			/* ── Skill card flip ── */
-.skill-card { cursor: pointer; min-height: 96px; user-select: none; }
-.skill-card .sk-review { display: none; font-size: 0.78em; font-weight: 700; line-height: 1.4; }
-.skill-card.flipped { background: rgba(255,110,180,0.22); border-color: rgba(255,110,180,0.6); }
+#skills   { --ring: linear-gradient(120deg, #c6ff00, #00f0ff, #8a2be2, #ff2bd6, #c6ff00); }
+#redflags { --ring: linear-gradient(120deg, #ff1744, #ff7a00, #ff2bd6, #8a2be2, #ff1744); }
+#map      { --ring: linear-gradient(120deg, #ff7a00, #ff2bd6, #8a2be2, #00f0ff, #ff7a00); }
+#contact  { --ring: linear-gradient(120deg, #fff200, #c6ff00, #00f0ff, #ff2bd6, #fff200); }
+
+/* Skills slab keeps its photo, dimmed under the card colour */
+#skills {
+	background:
+		linear-gradient(rgba(14, 0, 32, 0.88), rgba(14, 0, 32, 0.88)) padding-box,
+		url('images/02.jpg') center / cover no-repeat padding-box,
+		var(--ring) border-box;
+	background-size: 100% 100%, cover, 400% 400%;
+}
+
+/* Headings: rainbow text, Righteous */
+h1, h2 {
+	font-family: 'Righteous', 'Nunito', sans-serif;
+	font-weight: 400;
+	letter-spacing: 0.02em;
+	line-height: 1.15;
+	background-image: linear-gradient(90deg, #fff200, #ff2bd6, #00f0ff, #c6ff00, #fff200);
+	background-size: 300% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+	animation: acidShift 9s linear infinite;
+	filter: drop-shadow(3px 3px 0 #000000);
+}
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); }
+.lede { margin: 0.6rem 0 1.6rem; color: #f3e9ff; font-weight: 600; }
+strong { color: var(--yellow); }
+
+/* ════════════════════════════════════════════
+   BUTTONS
+   ════════════════════════════════════════════ */
+.btn {
+	display: inline-block;
+	padding: 0.75em 1.6em;
+	border: 3px solid #ffffff;
+	border-radius: 999px;
+	background-image: linear-gradient(90deg, #fff200, #ff2bd6, #00f0ff);
+	background-color: #fff200;
+	color: #000000;
+	font-weight: 800;
+	font-size: 0.95rem;
+	text-decoration: none;
+	cursor: pointer;
+	box-shadow: 4px 4px 0 #000000;
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover,
+.btn:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000000; outline: none; }
+.btn.small { font-size: 0.8rem; padding: 0.6em 1.3em; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1.4rem; }
+
+/* ════════════════════════════════════════════
+   HERO
+   ════════════════════════════════════════════ */
+.hero-grid { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 760px) { .hero-grid { grid-template-columns: 1.25fr 1fr; } }
+
+.loading-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 1rem 0;
+	padding: 0.4rem 1rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+.dot {
+	flex: none;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--lime);
+	box-shadow: 0 0 10px var(--lime);
+	animation: pulse 2.4s infinite;
+}
+.hero-text p { margin-top: 0.4rem; }
+
+.photo-ring {
+	justify-self: center;
+	width: min(100%, 340px);
+	padding: 6px;
+	background-image: linear-gradient(120deg, #ff2bd6, #ff7a00, #fff200, #c6ff00, #00f0ff, #8a2be2, #ff2bd6);
+	background-size: 400% 400%;
+	animation: acidShift 14s ease infinite, photoMorph 14s ease-in-out infinite;
+}
+.photo-ring img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	object-position: 25% 25%;
+	border-radius: inherit;
+	animation: acidHue 16s linear infinite;
+}
+
+/* ════════════════════════════════════════════
+   SKILLS
+   ════════════════════════════════════════════ */
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.skill-card {
+	--c: #ff2bd6;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 112px;
+	padding: 0.9rem;
+	text-align: center;
+	cursor: pointer;
+	user-select: none;
+	background: rgba(255, 255, 255, 0.08);
+	border: 2px solid var(--c);
+	animation: blobMorph 10s ease-in-out infinite;
+	transition: transform 0.2s;
+}
+.skill-card:nth-child(3n+2) { --c: #00f0ff; }
+.skill-card:nth-child(3n)   { --c: #c6ff00; }
+.skill-card:hover { transform: translateY(-4px); }
+.skill-card.flip-anim { animation: skFlip 0.35s ease, blobMorph 10s ease-in-out infinite; }
+.sk-icon { font-size: 1.8rem; line-height: 1; }
+.sk-label { font-weight: 800; font-size: 0.9rem; line-height: 1.3; }
+.sk-review { display: none; font-size: 0.8rem; font-weight: 700; line-height: 1.4; }
+.skill-card.flipped { background: rgba(255, 110, 180, 0.24); border-color: rgba(255, 110, 180, 0.7); }
 .skill-card.flipped .sk-icon,
 .skill-card.flipped .sk-label { display: none; }
 .skill-card.flipped .sk-review { display: block; }
-.skill-card.flip-anim { animation: skFlip 0.35s ease; }
-@keyframes skFlip { from { transform: rotateY(90deg); } to { transform: rotateY(0); } }
 
-/* ── Facts list ── */
-			.fact-list { list-style: none; padding: 0; margin: 0; }
-			.fact-list li {
-				display: flex;
-				align-items: flex-start;
-				gap: 12px;
-				margin-bottom: 14px;
-				font-size: 0.9em;
-				line-height: 1.5;
-				color: rgba(255,255,255,0.85);
-			}
-			.fact-icon { font-size: 1.3em; flex-shrink: 0; }
+/* ════════════════════════════════════════════
+   RED FLAGS / TRAITS
+   ════════════════════════════════════════════ */
+.hint { font-size: 0.8rem; opacity: 0.7; font-weight: 600; margin-bottom: 0.6rem; }
+.trait {
+	display: block;
+	width: 100%;
+	padding: 0.55rem 0;
+	text-align: left;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+.trait-head { display: flex; justify-content: space-between; font-weight: 800; }
+.trait-score { opacity: 0.75; }
+.bar { height: 10px; margin-top: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+.fill { height: 100%; width: 0; border-radius: 99px; transition: width 1.1s ease; }
+.excuse {
+	max-height: 0;
+	overflow: hidden;
+	opacity: 0;
+	font-size: 0.9rem;
+	font-style: italic;
+	transition: max-height 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
+}
+.trait.open .excuse { max-height: 90px; opacity: 0.95; margin-top: 6px; }
 
-			/* ── Facts panel ── */
-			#facts .inner,
-			#facts .inner p,
-			#facts .inner li,
-			#facts .intro h2,
-			#facts .intro p {
-				color: rgba(255,255,255,0.85) !important;
-			}
-
-			/* ── Map ── */
-			#us-map {
-				display: grid;
-				grid-template-columns: repeat(11, 1fr);
-				gap: 4px;
-				width: 100%;
-				max-width: 520px;
-			}
-			.map-legend {
-				display: flex;
-				flex-wrap: wrap;
-				align-items: center;
-				justify-content: space-between;
-				gap: 12px;
-				margin-bottom: 14px;
-			}
-			.legend-row { display: flex; gap: 16px; flex-wrap: wrap; }
-			.legend-item {
-				display: flex;
-				align-items: center;
-				gap: 7px;
-				font-size: 12px;
-				font-weight: 700;
-			}
-			.legend-box {
-				width: 13px;
-				height: 13px;
-				border-radius: 3px;
-				flex-shrink: 0;
-			}
-			#map-counter { font-size: 12px; font-weight: 800; opacity: 0.6; }
-
-/* ── Map tooltip ── */
+/* ════════════════════════════════════════════
+   MAP
+   ════════════════════════════════════════════ */
+.map-legend { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 0.6rem; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.85rem; font-weight: 700; }
+.legend-box { width: 14px; height: 14px; border-radius: 4px; }
+#map-counter { font-size: 0.8rem; font-weight: 800; opacity: 0.75; }
+#next-trip-result { min-height: 1.5rem; margin: 0.8rem 0; font-weight: 700; color: var(--yellow); }
+#us-map { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; max-width: 640px; margin: 0 auto; }
+.tile {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1;
+	padding: 0;
+	border: 1.5px solid transparent;
+	border-radius: 6px;
+	font-size: clamp(9px, 2.2vw, 13px);
+	font-weight: 800;
+	letter-spacing: 0.02em;
+	cursor: pointer;
+	user-select: none;
+	transition: transform 0.15s, box-shadow 0.15s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+.tile:hover { transform: scale(1.12); }
+.tile.blank { visibility: hidden; pointer-events: none; }
+.tile.trip-pick { animation: tilePulse 0.8s ease 3; position: relative; z-index: 2; }
 #map-tip {
 	position: fixed;
 	z-index: 1000;
@@ -330,615 +361,490 @@
 	padding: 8px 12px;
 	background: #0f0f1a;
 	color: #ffffff;
-	border: 1px solid rgba(255,255,255,0.25);
+	border: 1px solid rgba(255, 255, 255, 0.3);
 	border-radius: 10px;
 	font-size: 12px;
 	line-height: 1.4;
-	box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
 	opacity: 0;
 	transition: opacity 0.12s;
 }
 #map-tip.show { opacity: 1; }
-#map-tip strong { color: #ffe066; }
+#map-tip strong { color: var(--yellow); }
 
-/* ── Next trip picker ── */
-.next-trip-btn {
-	appearance: none;
-	background: #ffe066;
-	color: #0f0f1a;
-	border: none;
-	border-radius: 999px;
-	padding: 0.7em 1.5em;
-	height: auto;
-	line-height: 1.2;
-	letter-spacing: normal;
-	text-transform: none;
-	font-size: 0.8em;
-	font-weight: 800;
-	cursor: pointer;
-	margin-bottom: 10px;
-	box-shadow: none;
-	transition: transform 0.15s;
+/* ════════════════════════════════════════════
+   CONTACT
+   ════════════════════════════════════════════ */
+.say-hi-wrap { margin: 0.4rem 0 1.6rem; min-height: 3.6rem; }
+.say-hi-btn { transition: transform 0.25s ease, background 0.2s; }
+.say-hi-btn.tamed { background-image: none; background-color: #6ee7b7; }
+.links {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+	gap: 12px;
+	list-style: none;
 }
-.next-trip-btn:hover { transform: scale(1.05); }
-#next-trip-result {
-	font-size: 0.9em;
+.links a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0.8rem 1.1rem;
+	border: 2px solid var(--c, #ff2bd6);
+	border-radius: 18px;
+	background: rgba(255, 255, 255, 0.06);
 	font-weight: 700;
-	min-height: 1.4em;
-	margin-bottom: 12px;
-	color: #ffe066 !important;
+	font-size: 0.92rem;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	transition: transform 0.15s, background 0.2s;
 }
-.trip-pick { animation: tilePulse 0.8s ease 3; z-index: 2; position: relative; }
-@keyframes tilePulse {
-	0%, 100% { transform: scale(1); }
-	50% { transform: scale(1.45); box-shadow: 0 0 18px #ffffff; }
+.links li:nth-child(4n+2) a { --c: #00f0ff; }
+.links li:nth-child(4n+3) a { --c: #c6ff00; }
+.links li:nth-child(4n)   a { --c: #fff200; }
+.links a:hover,
+.links a:focus-visible { transform: translateY(-3px); background: rgba(255, 255, 255, 0.16); outline: none; }
+.links .ico { font-size: 1.3rem; }
+
+/* ════════════════════════════════════════════
+   ACCESSIBILITY
+   ════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
-			.map-hint { font-size: 11px; opacity: 0.5; font-weight: 600; margin-bottom: 12px; }
-		</style>
-	</head>
-	<body class="is-preload">
+</style>
+</head>
+<body>
 
-		<!-- Page Wrapper -->
-		<div id="page-wrapper">
+<nav class="nav" aria-label="Sections">
+	<ul>
+		<li><a href="#top">Top</a></li>
+		<li><a href="#skills">Skills</a></li>
+		<li><a href="#redflags">Flaws</a></li>
+		<li><a href="#map">Map</a></li>
+		<li><a href="#contact">Say hi</a></li>
+	</ul>
+</nav>
 
-			<!-- Wrapper -->
-			<div id="wrapper">
+<main>
 
-				<!-- ─────────────────────────────────────────
-				     PANEL 1 · Banner / Hero
-				     ───────────────────────────────────────── -->
-				<section class="panel banner right">
-					<div class="content color0 span-3-75">
-						<h1 class="major">Well...<br />This is Awkward.</h1>
-						<div class="loading-pill">
-							<div class="dot"></div>
-							You weren't supposed to find this...but since you're here
-						</div>
-						<p>I'm <strong>Caitlin</strong>, and welcome to my hidden corner of the internet 🫧
-							I build apps that go nowhere, spend money I don’t have, and am late to literally everything. <br>
-							If you thought this page belonged to someone stable, on time and has the secret to life, I'm so sorry to disappoint; but take a look around anyway. Since you're here, and all.
-						</p>
-						<ul class="actions">
-							<li><button type="button" id="awkward-btn" class="button">Make it less awkward</button></li>
-								<li><a href="#about" class="button primary color1 circle icon solid fa-angle-right">Next</a></li>
-						</ul>
-					</div>
-					<div class="image filtered span-1-75" data-position="25% 25%">
-						<img src="images/pic01.jpg" alt="" />
-					</div>
-				</section>
-
-				<!-- ─────────────────────────────────────────
-				     PANEL 2 · About Me (Spotlight)
-				     ───────────────────────────────────────── 
-				<section class="panel spotlight medium right" id="about">
-					<div class="content span-7">
-						<h2 class="major">A Little About Me 🌹</h2>
-						<p>Hey, hi, how ya doin'? I code for fun, spend money like I'm a drug lord,
-						and <strong>chase adventures any chance I get.</strong></p>
-						<p>If you're looking for someone stable, on time, and has life figured out —
-						I am <em>so</em> sorry you ended up here. But stick around anyway.</p>
-						<ul class="actions">
-							<li><a href="#skills" class="button primary color1 circle icon solid fa-angle-right">Next</a></li>
-						</ul>
-					</div>
-					<div class="image filtered tinted" data-position="top left">
-						<img src="images/pic02.jpg" alt="" />
-					</div>
-				</section> -->
-
-				<!-- ─────────────────────────────────────────
-				     PANEL 3 · Skills (Icon Grid)
-				     ───────────────────────────────────────── -->
-				<section class="panel color1" id="skills">
-					<div class="intro joined">
-						<h2 class="major">😎 Skills</h2>
-						<p>A few things I pretend to be good at &amp; some I'm actually good at.</p>
-					</div>
-					<div class="inner">
-						<div class="skill-grid">
-							<div class="skill-card"><span class="sk-icon icon solid fa-laptop-code"></span><span class="sk-label">App Creation</span></div>
-							<div class="skill-card"><span class="sk-icon icon solid fa-clock"></span><span class="sk-label">Time Management</span></div>
-							<div class="skill-card"><span class="sk-icon icon solid fa-money-bill-wave"></span><span class="sk-label">Spending Money</span></div>
-							<div class="skill-card"><span class="sk-icon icon solid fa-comment-dots"></span><span class="sk-label">Complaining</span></div>
-							<div class="skill-card"><span class="sk-icon icon solid fa-hourglass-half"></span><span class="sk-label">Procrastination</span></div>
-							<div class="skill-card"><span class="sk-icon icon solid fa-users"></span><span class="sk-label">People Person</span></div>
-							<div class="skill-card"><span class="sk-icon icon solid fa-brain"></span><span class="sk-label">Overthinking</span></div>
-							<div class="skill-card"><span class="sk-icon icon solid fa-file-invoice-dollar"></span><span class="sk-label">Tax Professional</span></div>
-							<div class="skill-card"><span class="sk-icon icon solid fa-question-circle"></span><span class="sk-label">Decision Making</span></div>
-						</div>
-					</div>
-				</section>
-
-				<!-- ─────────────────────────────────────────
-				     PANEL 4 · Red Flags & Traits
-				     ───────────────────────────────────────── -->
-				<section class="panel" id="redflags">
-					<div class="intro joined color3">
-						<h2 class="major">🚩 Red Flags &amp; Character Flaws</h2>
-						<p>All jokes aside, I'm actually a pretty cool person...I promise.</p>
-					</div>
-					<div class="inner columns">
-						<div class="span-4" id="traits"></div>
-					</div>
-				</section>
-
-				<!-- ─────────────────────────────────────────
-				     PANEL 5 · Not So Fun Facts
-				     ───────────────────────────────────────── 
-				<section class="panel" id="facts">
-					<div class="intro">
-						<h2 class="major">🥱 "Not So Fun" Facts</h2>
-						<p>I just realized, half of these are what some folks might consider flaws 😅 </p>
-					</div>
-					<div class="inner">
-						<ul class="fact-list" id="facts-list"></ul>
-					</div>
-				</section> -->
-
-				<!-- ─────────────────────────────────────────
-				     PANEL 6 · Travel Map
-				     ───────────────────────────────────────── -->
-				<section class="panel" id="map">
-					<div class="intro">
-						<h2 class="major">✈ Oh the Places You'll Go...</h2>
-						<p>a map of where I've been and where I'd like to go</p>
-					</div>
-					<div class="inner">
-						<div class="map-legend">
-							<div class="legend-row">
-								<div class="legend-item">
-									<div class="legend-box" style="background:#ff6eb4;box-shadow:0 0 8px #ff6eb4aa"></div>
-									Where I've Been
-								</div>
-								<div class="legend-item">
-									<div class="legend-box" style="background:#ffe066;box-shadow:0 0 8px #ffe066aa"></div>
-									Where I'd Like to Go
-								</div>
-								<div class="legend-item">
-									<div class="legend-box" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.18)"></div>
-									Everything In Between
-								</div>
-							</div>
-							<div id="map-counter">0 / 51 visited</div>
-						</div>
-						<p class="map-hint">Click a state to mark visited → wishlist → unvisited.</p>
-						<button type="button" id="next-trip-btn" class="next-trip-btn">🎲 Pick my next trip</button>
-						<p id="next-trip-result"></p>
-						<div id="us-map"></div>
-					</div>
-				</section>
-
-				<!-- ─────────────────────────────────────────
-				     PANEL 7 · Contact
-				     ───────────────────────────────────────── -->
-				<section class="panel color4-alt" id="contact">
-					<div class="intro color4">
-						<h2 class="major">💬 Don't be shy, say Hi!</h2>
-						<p>I'm surprisingly responsive for someone who claims to have
-						absolutely terrible time management.</p>
-					</div>
-					<div class="inner columns divided">
-						<div class="span-1-5">
-							<a href="mailto:akkermancaitlin@gmail.com" id="say-hi-btn" class="say-hi-btn">Say hi 👋</a>
-							<ul class="contact-icons color1">
-								<li class="icon solid fa-envelope">
-									<a href="mailto:akkermancaitlin@gmail.com">akkermancaitlin@gmail.com</a>
-								</li>
-								<li class="icon brands fa-facebook-f">
-									<a href="https://www.facebook.com/caitlincasebolt/" target="_blank">facebook.com/caitlincasebolt</a>
-								</li>
-								<li class="icon brands fa-github">
-									<a href="https://github.com/CaitlinAkkerman" target="_blank">github.com/CaitlinAkkerman</a>
-								</li>
-								<li class="icon brands fa-linkedin">
-									<a href="https://www.linkedin.com/in/caitlin-akkerman/" target="_blank">linkedin.com/in/caitlin-akkerman</a>
-								</li>
-								<li class="icon solid fa-briefcase">
-									<a href="https://cautioustrain.netlify.app/" target="_blank">Portfolio</a>
-								</li>
-							</ul>
-						</div>
-					</div>
-				</section>
-
-				<!-- Copyright -->
-				<div class="copyright">
-					Made with ♥ and an unreasonable amount of caffeine. &nbsp;|&nbsp;
-					Template: <a href="https://html5up.net">HTML5 UP</a>.
+	<!-- ───────── HERO ───────── -->
+	<section class="slab" id="top">
+		<div class="hero-grid">
+			<div class="hero-text">
+				<h1 id="hero-title">Well...<br>This is Awkward.</h1>
+				<div class="loading-pill">
+					<span class="dot"></span>
+					<span id="pill-text">You weren't supposed to find this...but since you're here</span>
 				</div>
-
+				<p>I'm <strong>Caitlin</strong>, and welcome to my hidden corner of the internet 🫧
+					I build apps that go nowhere, spend money I don’t have, and am late to literally everything. <br>
+					If you thought this page belonged to someone stable, on time and has the secret to life, I'm so sorry to disappoint; but take a look around anyway. Since you're here, and all.
+				</p>
+				<div class="actions">
+					<button type="button" id="awkward-btn" class="btn">Make it less awkward</button>
+					<a href="#skills" class="btn">Keep going ↓</a>
+				</div>
 			</div>
-
+			<div class="photo-ring">
+				<img src="images/pic01.jpg" alt="Caitlin">
+			</div>
 		</div>
+	</section>
 
-		<!-- Scripts -->
-		<script src="assets/js/jquery.min.js"></script>
-		<script src="assets/js/browser.min.js"></script>
-		<script src="assets/js/breakpoints.min.js"></script>
-		<script src="assets/js/main.js"></script>
+	<!-- ───────── SKILLS ───────── -->
+	<section class="slab" id="skills">
+		<h2>😎 Skills</h2>
+		<p class="lede">A few things I pretend to be good at &amp; some I'm actually good at.</p>
+		<p class="hint">Click a skill for an honest review.</p>
+		<div class="skill-grid" id="skills-grid"></div>
+	</section>
 
-		<script>
-		// ── Trait bars ──────────────────────────────────────
-		const traits = [
-			{ name: 'Sarcasm',        score: 97, color: '#ff6eb4' },
-			{ name: 'Sense of Humor', score: 85, color: '#ff9f43' },
-			{ name: 'Patience',       score: 43, color: '#6ee7b7' },
-			{ name: 'Creativity',     score: 12, color: '#c084fc' },
-			{ name: 'Music Taste',    score: 99, color: '#ffe066' },
-		];
-		const tl = document.getElementById('traits');
-		traits.forEach(t => {
-			tl.innerHTML += `
-				<div class="trait-row">
-					<div class="trait-name-row">
-						<span>${t.name}</span><span>${t.score}</span>
-					</div>
-					<div class="t-bar">
-						<div class="t-fill" style="background:${t.color}" data-w="${t.score}%"></div>
-					</div>
-				</div>`;
+	<!-- ───────── RED FLAGS ───────── -->
+	<section class="slab" id="redflags">
+		<h2>🚩 Red Flags &amp; Character Flaws</h2>
+		<p class="lede">All jokes aside, I'm actually a pretty cool person...I promise.</p>
+		<p class="hint">Click a trait for an explanation.</p>
+		<div id="traits"></div>
+	</section>
+
+	<!-- ───────── MAP ───────── -->
+	<section class="slab" id="map">
+		<h2>✈ Oh the Places You'll Go...</h2>
+		<p class="lede">a map of where I've been and where I'd like to go</p>
+		<div class="map-legend">
+			<div class="legend-row">
+				<div class="legend-item"><div class="legend-box" style="background:#ff6eb4;box-shadow:0 0 8px #ff6eb4aa"></div>Where I've Been</div>
+				<div class="legend-item"><div class="legend-box" style="background:#ffe066;box-shadow:0 0 8px #ffe066aa"></div>Where I'd Like to Go</div>
+				<div class="legend-item"><div class="legend-box" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.18)"></div>Everything In Between</div>
+			</div>
+			<div id="map-counter">0 / 51 visited</div>
+		</div>
+		<p class="hint">Click a state to mark visited → wishlist → unvisited.</p>
+		<button type="button" id="next-trip-btn" class="btn small">🎲 Pick my next trip</button>
+		<p id="next-trip-result"></p>
+		<div id="us-map"></div>
+	</section>
+
+	<!-- ───────── CONTACT ───────── -->
+	<section class="slab" id="contact">
+		<h2>💬 Don't be shy, say Hi!</h2>
+		<p class="lede">I'm surprisingly responsive for someone who claims to have absolutely terrible time management.</p>
+		<div class="say-hi-wrap">
+			<a href="mailto:akkermancaitlin@gmail.com" id="say-hi-btn" class="btn say-hi-btn">Say hi 👋</a>
+		</div>
+		<ul class="links">
+			<li><a href="mailto:akkermancaitlin@gmail.com"><span class="ico">✉️</span>akkermancaitlin@gmail.com</a></li>
+			<li><a href="https://www.facebook.com/caitlincasebolt/" target="_blank" rel="noopener"><span class="ico">📘</span>facebook.com/caitlincasebolt</a></li>
+			<li><a href="https://github.com/CaitlinAkkerman" target="_blank" rel="noopener"><span class="ico">🐙</span>github.com/CaitlinAkkerman</a></li>
+			<li><a href="https://www.linkedin.com/in/caitlin-akkerman/" target="_blank" rel="noopener"><span class="ico">👔</span>linkedin.com/in/caitlin-akkerman</a></li>
+			<li><a href="https://cautioustrain.netlify.app/" target="_blank" rel="noopener"><span class="ico">💼</span>Portfolio</a></li>
+		</ul>
+	</section>
+
+</main>
+
+<script>
+(function () {
+	"use strict";
+
+	/* ═════════ HERO: "Make it less awkward" ═════════ */
+	var title = document.getElementById("hero-title");
+	var pillText = document.getElementById("pill-text");
+	var awkBtn = document.getElementById("awkward-btn");
+	var original = { title: title.innerHTML, pill: pillText.textContent, btn: awkBtn.textContent };
+	var awkLevel = 0;
+	var awkSteps = [
+		{ title: "Well...<br>This is Awk-Awkward.", pill: "Okay, that made it worse.", btn: "Try again" },
+		{ title: "Well... well...<br>This is Awk-Awk-Awkward.", pill: "I am now sweating.", btn: "Please stop me" },
+		{ title: "Well... well... well...<br>Th-this is A-A-Awkward.", pill: "Nobody here is okay.", btn: "One more time?" },
+		{ title: "...<br>This is Awkward.", pill: "I will now stand here quietly.", btn: "Start over" }
+	];
+	function shakeTitle() {
+		if (!title.animate) return;
+		title.animate(
+			[
+				{ transform: "translateX(0)" },
+				{ transform: "translateX(-6px)" },
+				{ transform: "translateX(6px)" },
+				{ transform: "translateX(-3px)" },
+				{ transform: "translateX(0)" }
+			],
+			{ duration: 400, easing: "ease-in-out" }
+		);
+	}
+	awkBtn.addEventListener("click", function () {
+		if (awkLevel < awkSteps.length) {
+			title.innerHTML = awkSteps[awkLevel].title;
+			pillText.textContent = awkSteps[awkLevel].pill;
+			awkBtn.textContent = awkSteps[awkLevel].btn;
+			awkLevel++;
+			shakeTitle();
+		} else {
+			title.innerHTML = original.title;
+			pillText.textContent = original.pill;
+			awkBtn.textContent = original.btn;
+			awkLevel = 0;
+		}
+	});
+
+	/* ═════════ SKILLS: click to flip ═════════ */
+	var skills = [
+		{ i: "💻", l: "App Creation",     r: "Builds apps. Finishing them is a separate skill." },
+		{ i: "⏰", l: "Time Management",  r: "Allegedly exists." },
+		{ i: "💸", l: "Spending Money",   r: "Olympic level. Gold medal, no savings." },
+		{ i: "💬", l: "Complaining",      r: "Professional. Available for consultation." },
+		{ i: "⏳", l: "Procrastination",  r: "I'll tell you about it later." },
+		{ i: "👥", l: "People Person",    r: "Great with people, from a safe distance." },
+		{ i: "🧠", l: "Overthinking",     r: "Already thought about this answer 14 times." },
+		{ i: "🧾", l: "Tax Professional", r: "Will find you a refund. Cannot find my own receipts." },
+		{ i: "❓", l: "Decision Making",  r: "Ask me again tomorrow." }
+	];
+	var skillGrid = document.getElementById("skills-grid");
+	skills.forEach(function (s) {
+		var b = document.createElement("button");
+		b.type = "button";
+		b.className = "skill-card";
+		var ic = document.createElement("span");
+		ic.className = "sk-icon";
+		ic.textContent = s.i;
+		var lb = document.createElement("span");
+		lb.className = "sk-label";
+		lb.textContent = s.l;
+		var rv = document.createElement("span");
+		rv.className = "sk-review";
+		rv.textContent = s.r;
+		b.appendChild(ic);
+		b.appendChild(lb);
+		b.appendChild(rv);
+		b.addEventListener("click", function () {
+			b.classList.remove("flip-anim");
+			void b.offsetWidth;
+			b.classList.toggle("flipped");
+			b.classList.add("flip-anim");
 		});
-		setTimeout(() => {
-			document.querySelectorAll('.t-fill').forEach(b => b.style.width = b.dataset.w);
-		}, 400);
+		skillGrid.appendChild(b);
+	});
 
-		/* // ── Facts ───────────────────────────────────────────
-		const facts = [
-			{ icon: '💡', text: 'My best ideas happen between the hours of 1am and 5am.' },
-			{ icon: '🌊', text: 'Being on the water is my happy place.' },
-			{ icon: '⌛', text: 'I do not know what "being on time" means. Forever late for everything.' },
-			{ icon: '😴', text: '2 moods: Sleep is for the weak and sleeping for a week.' },
+	/* ═════════ TRAITS: bars + click for an excuse ═════════ */
+	var traits = [
+		{ name: "Sarcasm",        score: 97, color: "#ff6eb4", excuse: "I'm not being sarcastic. Oh wait, I totally am." },
+		{ name: "Sense of Humor", score: 85, color: "#ff9f43", excuse: "The missing 15 points are jokes that only landed in my head." },
+		{ name: "Patience",       score: 43, color: "#6ee7b7", excuse: "It was 60 before you got here." },
+		{ name: "Creativity",     score: 12, color: "#c084fc", excuse: "Used it all up on apps nobody asked for." },
+		{ name: "Music Taste",    score: 99, color: "#ffe066", excuse: "The missing point is a guilty pleasure playlist. We do not discuss it." }
+	];
+	var traitBox = document.getElementById("traits");
+	var fills = [];
+	traits.forEach(function (t) {
+		var row = document.createElement("button");
+		row.type = "button";
+		row.className = "trait";
+
+		var head = document.createElement("div");
+		head.className = "trait-head";
+		var nm = document.createElement("span");
+		nm.textContent = t.name;
+		var sc = document.createElement("span");
+		sc.className = "trait-score";
+		sc.textContent = t.score;
+		head.appendChild(nm);
+		head.appendChild(sc);
+
+		var bar = document.createElement("div");
+		bar.className = "bar";
+		var fill = document.createElement("div");
+		fill.className = "fill";
+		fill.style.background = t.color;
+		fill.dataset.w = t.score + "%";
+		bar.appendChild(fill);
+		fills.push(fill);
+
+		var ex = document.createElement("div");
+		ex.className = "excuse";
+		ex.textContent = t.excuse;
+
+		row.appendChild(head);
+		row.appendChild(bar);
+		row.appendChild(ex);
+		row.addEventListener("click", function () { row.classList.toggle("open"); });
+		traitBox.appendChild(row);
+	});
+	function growBars() { fills.forEach(function (f) { f.style.width = f.dataset.w; }); }
+	if ("IntersectionObserver" in window) {
+		var io = new IntersectionObserver(function (entries) {
+			if (entries[0].isIntersecting) { growBars(); io.disconnect(); }
+		}, { threshold: 0.2 });
+		io.observe(traitBox);
+	} else {
+		growBars();
+	}
+
+	/* ═════════ MAP ═════════ */
+	var states = [
+		{ r: 0, c: 9,  a: "ME", n: "Maine" },
+		{ r: 1, c: 8,  a: "VT", n: "Vermont" }, { r: 1, c: 9, a: "NH", n: "New Hampshire" },
+		{ r: 2, c: 0,  a: "WA", n: "Washington" }, { r: 2, c: 1, a: "MT", n: "Montana" },
+		{ r: 2, c: 2,  a: "ND", n: "North Dakota" }, { r: 2, c: 3, a: "MN", n: "Minnesota" },
+		{ r: 2, c: 4,  a: "WI", n: "Wisconsin" }, { r: 2, c: 5, a: "MI", n: "Michigan" },
+		{ r: 2, c: 8,  a: "NY", n: "New York" }, { r: 2, c: 9, a: "MA", n: "Massachusetts" },
+		{ r: 2, c: 10, a: "RI", n: "Rhode Island" },
+		{ r: 3, c: 0,  a: "OR", n: "Oregon" }, { r: 3, c: 1, a: "ID", n: "Idaho" },
+		{ r: 3, c: 2,  a: "SD", n: "South Dakota" }, { r: 3, c: 3, a: "IA", n: "Iowa" },
+		{ r: 3, c: 4,  a: "IL", n: "Illinois" }, { r: 3, c: 5, a: "IN", n: "Indiana" },
+		{ r: 3, c: 6,  a: "OH", n: "Ohio" }, { r: 3, c: 7, a: "PA", n: "Pennsylvania" },
+		{ r: 3, c: 8,  a: "NJ", n: "New Jersey" }, { r: 3, c: 9, a: "CT", n: "Connecticut" },
+		{ r: 4, c: 0,  a: "CA", n: "California" }, { r: 4, c: 1, a: "NV", n: "Nevada" },
+		{ r: 4, c: 2,  a: "WY", n: "Wyoming" }, { r: 4, c: 3, a: "NE", n: "Nebraska" },
+		{ r: 4, c: 4,  a: "MO", n: "Missouri" }, { r: 4, c: 5, a: "KY", n: "Kentucky" },
+		{ r: 4, c: 6,  a: "WV", n: "West Virginia" }, { r: 4, c: 7, a: "VA", n: "Virginia" },
+		{ r: 4, c: 8,  a: "MD", n: "Maryland" }, { r: 4, c: 9, a: "DE", n: "Delaware" },
+		{ r: 5, c: 1,  a: "AZ", n: "Arizona" }, { r: 5, c: 2, a: "UT", n: "Utah" },
+		{ r: 5, c: 3,  a: "CO", n: "Colorado" }, { r: 5, c: 4, a: "KS", n: "Kansas" },
+		{ r: 5, c: 5,  a: "AR", n: "Arkansas" }, { r: 5, c: 6, a: "TN", n: "Tennessee" },
+		{ r: 5, c: 7,  a: "NC", n: "North Carolina" }, { r: 5, c: 8, a: "SC", n: "South Carolina" },
+		{ r: 6, c: 2,  a: "NM", n: "New Mexico" }, { r: 6, c: 3, a: "OK", n: "Oklahoma" },
+		{ r: 6, c: 4,  a: "LA", n: "Louisiana" }, { r: 6, c: 5, a: "MS", n: "Mississippi" },
+		{ r: 6, c: 6,  a: "AL", n: "Alabama" }, { r: 6, c: 7, a: "GA", n: "Georgia" },
+		{ r: 7, c: 2,  a: "TX", n: "Texas" }, { r: 7, c: 7, a: "FL", n: "Florida" },
+		{ r: 8, c: 0,  a: "HI", n: "Hawaii" }, { r: 8, c: 1, a: "AK", n: "Alaska" },
+		{ r: 8, c: 9,  a: "DC", n: "Washington D.C." }
+	];
+
+	var visited = ["WA", "MT", "OR", "NV", "TX", "WI", "MI", "IN", "OH", "WV", "FL", "DC"];
+	var stateMap = {};
+	try {
+		var saved = localStorage.getItem("caitlin-map");
+		if (saved) stateMap = JSON.parse(saved);
+	} catch (e) {}
+	states.forEach(function (s) {
+		if (!(s.a in stateMap)) stateMap[s.a] = visited.indexOf(s.a) !== -1 ? "visited" : "none";
+	});
+	function saveMap() {
+		try { localStorage.setItem("caitlin-map", JSON.stringify(stateMap)); } catch (e) {}
+	}
+
+	function getStyle(status) {
+		if (status === "visited")  return { bg: "rgba(255,110,180,0.25)", border: "#ff6eb4", color: "#ff6eb4", shadow: "0 0 10px rgba(255,110,180,0.4)" };
+		if (status === "wishlist") return { bg: "rgba(255,224,102,0.20)", border: "#ffe066", color: "#ffe066", shadow: "0 0 10px rgba(255,224,102,0.35)" };
+		return { bg: "rgba(255,255,255,0.08)", border: "rgba(255,255,255,0.25)", color: "rgba(255,255,255,0.75)", shadow: "none" };
+	}
+	function updateCounter() {
+		var c = 0;
+		Object.keys(stateMap).forEach(function (k) { if (stateMap[k] === "visited") c++; });
+		document.getElementById("map-counter").textContent = c + " / 51 visited";
+	}
+	function nameOf(a) {
+		for (var i = 0; i < states.length; i++) if (states[i].a === a) return states[i].n;
+		return a;
+	}
+	function renderTile(a) {
+		var el = document.getElementById("tile-" + a);
+		if (!el) return;
+		var s = getStyle(stateMap[a]);
+		el.style.background = s.bg;
+		el.style.borderColor = s.border;
+		el.style.color = s.color;
+		el.style.boxShadow = s.shadow;
+		el.setAttribute("aria-label", nameOf(a) + ": " + (stateMap[a] === "none" ? "not visited" : stateMap[a]));
+	}
+	function cycle(a) {
+		var cur = stateMap[a] || "none";
+		stateMap[a] = cur === "none" ? "visited" : cur === "visited" ? "wishlist" : "none";
+		saveMap();
+		renderTile(a);
+		updateCounter();
+	}
+
+	/* Build the tile grid */
+	var mapEl = document.getElementById("us-map");
+	var lookup = {};
+	states.forEach(function (s) { lookup[s.r + "-" + s.c] = s; });
+	for (var r = 0; r < 9; r++) {
+		for (var c = 0; c < 11; c++) {
+			var st = lookup[r + "-" + c];
+			var cell = document.createElement(st ? "button" : "div");
+			if (!st) {
+				cell.className = "tile blank";
+			} else {
+				cell.type = "button";
+				cell.className = "tile";
+				cell.id = "tile-" + st.a;
+				cell.textContent = st.a;
+				(function (abbr) {
+					cell.addEventListener("click", function () { cycle(abbr); });
+				})(st.a);
+			}
+			mapEl.appendChild(cell);
+		}
+	}
+	states.forEach(function (s) { renderTile(s.a); });
+	updateCounter();
+
+	/* Tooltips */
+	var quips = {
+		MT: "Home base. Big sky, bigger distances.",
+		MI: "Where I'm from. Yes, I will point at my hand.",
+		WI: "Cheese was probably involved.",
+		IN: "Crossroads of America, as it keeps telling everyone.",
+		OH: "Yes, it exists. Yes, I checked.",
+		WV: "Country roads, as legally required to say.",
+		DC: "Not a state. Counts anyway.",
+		FL: "No further comment.",
+		TX: "Everything is big, including the drive.",
+		NV: "Allegedly.",
+		WA: "Rain, coffee, repeat.",
+		OR: "Visited. Survived. Gas stations remain a mystery."
+	};
+	var tip = document.createElement("div");
+	tip.id = "map-tip";
+	document.body.appendChild(tip);
+	var tipTimer = null;
+	function hideTip() { tip.classList.remove("show"); }
+	function moveTip(e) {
+		var x = e.clientX + 14;
+		var y = e.clientY + 16;
+		if (x + tip.offsetWidth > window.innerWidth - 8) x = e.clientX - tip.offsetWidth - 14;
+		if (y + tip.offsetHeight > window.innerHeight - 8) y = e.clientY - tip.offsetHeight - 16;
+		tip.style.left = Math.max(8, x) + "px";
+		tip.style.top = Math.max(8, y) + "px";
+	}
+	function showTip(a, e) {
+		var status = stateMap[a];
+		var q;
+		if (status === "visited") q = quips[a] || "Been there. Have the gas receipts.";
+		else if (status === "wishlist") q = "On the list. Gas money pending.";
+		else if (a === "HI" || a === "AK") q = "Not a road trip. Probably.";
+		else q = "Not yet. Give me time and a tank of gas.";
+		tip.innerHTML = "<strong>" + nameOf(a) + "</strong><br>" + q;
+		moveTip(e);
+		tip.classList.add("show");
+		clearTimeout(tipTimer);
+		if (window.matchMedia("(hover: none)").matches) tipTimer = setTimeout(hideTip, 3000);
+	}
+	mapEl.addEventListener("mouseover", function (e) {
+		var t = e.target.closest("[id^='tile-']");
+		if (!t) { hideTip(); return; }
+		showTip(t.id.slice(5), e);
+	});
+	mapEl.addEventListener("mousemove", function (e) {
+		if (tip.classList.contains("show")) moveTip(e);
+	});
+	mapEl.addEventListener("mouseleave", hideTip);
+
+	/* Pick my next trip */
+	document.getElementById("next-trip-btn").addEventListener("click", function () {
+		var out = document.getElementById("next-trip-result");
+		var wishlist = states.filter(function (s) { return stateMap[s.a] === "wishlist"; });
+		var unvisited = states.filter(function (s) { return stateMap[s.a] === "none"; });
+		var pool = wishlist.length ? wishlist : unvisited;
+		if (!pool.length) {
+			out.textContent = "You have been everywhere. Show-off.";
+			return;
+		}
+		var pick = pool[Math.floor(Math.random() * pool.length)];
+		var lines = [
+			"Next stop: " + pick.n + ". Pack snacks.",
+			"The universe says " + pick.n + ". Your wallet disagrees.",
+			pick.n + ". Bring a charger and questionable financial judgment.",
+			"Pointing at " + pick.n + ". No further questions."
 		];
-		const fl = document.getElementById('facts-list');
-		facts.forEach(f => {
-			fl.innerHTML += `<li><span class="fact-icon">${f.icon}</span>${f.text}</li>`;
-		}); */
+		var msg = lines[Math.floor(Math.random() * lines.length)];
+		if (pick.a === "HI" || pick.a === "AK") msg = pick.n + ". Not exactly a road trip, but bold.";
+		out.textContent = msg;
 
-		// ── Map ─────────────────────────────────────────────
-		(function() {
-			const states = [
-				{r:0,c:9, a:'ME',n:'Maine'},
-				{r:1,c:8, a:'VT',n:'Vermont'},{r:1,c:9, a:'NH',n:'New Hampshire'},
-				{r:2,c:0, a:'WA',n:'Washington'},{r:2,c:1, a:'MT',n:'Montana'},
-				{r:2,c:2, a:'ND',n:'North Dakota'},{r:2,c:3, a:'MN',n:'Minnesota'},
-				{r:2,c:4, a:'WI',n:'Wisconsin'},{r:2,c:5, a:'MI',n:'Michigan'},
-				{r:2,c:8, a:'NY',n:'New York'},{r:2,c:9, a:'MA',n:'Massachusetts'},
-				{r:2,c:10,a:'RI',n:'Rhode Island'},
-				{r:3,c:0, a:'OR',n:'Oregon'},{r:3,c:1, a:'ID',n:'Idaho'},
-				{r:3,c:2, a:'SD',n:'South Dakota'},{r:3,c:3, a:'IA',n:'Iowa'},
-				{r:3,c:4, a:'IL',n:'Illinois'},{r:3,c:5, a:'IN',n:'Indiana'},
-				{r:3,c:6, a:'OH',n:'Ohio'},{r:3,c:7, a:'PA',n:'Pennsylvania'},
-				{r:3,c:8, a:'NJ',n:'New Jersey'},{r:3,c:9, a:'CT',n:'Connecticut'},
-				{r:4,c:0, a:'CA',n:'California'},{r:4,c:1, a:'NV',n:'Nevada'},
-				{r:4,c:2, a:'WY',n:'Wyoming'},{r:4,c:3, a:'NE',n:'Nebraska'},
-				{r:4,c:4, a:'MO',n:'Missouri'},{r:4,c:5, a:'KY',n:'Kentucky'},
-				{r:4,c:6, a:'WV',n:'West Virginia'},{r:4,c:7, a:'VA',n:'Virginia'},
-				{r:4,c:8, a:'MD',n:'Maryland'},{r:4,c:9, a:'DE',n:'Delaware'},
-				{r:5,c:1, a:'AZ',n:'Arizona'},{r:5,c:2, a:'UT',n:'Utah'},
-				{r:5,c:3, a:'CO',n:'Colorado'},{r:5,c:4, a:'KS',n:'Kansas'},
-				{r:5,c:5, a:'AR',n:'Arkansas'},{r:5,c:6, a:'TN',n:'Tennessee'},
-				{r:5,c:7, a:'NC',n:'North Carolina'},{r:5,c:8, a:'SC',n:'South Carolina'},
-				{r:6,c:2, a:'NM',n:'New Mexico'},{r:6,c:3, a:'OK',n:'Oklahoma'},
-				{r:6,c:4, a:'LA',n:'Louisiana'},{r:6,c:5, a:'MS',n:'Mississippi'},
-				{r:6,c:6, a:'AL',n:'Alabama'},{r:6,c:7, a:'GA',n:'Georgia'},
-				{r:7,c:2, a:'TX',n:'Texas'},{r:7,c:7, a:'FL',n:'Florida'},
-				{r:8,c:0, a:'HI',n:'Hawaii'},{r:8,c:1, a:'AK',n:'Alaska'},
-				{r:8,c:9, a:'DC',n:'Washington D.C.'},
-			];
+		var old = document.querySelectorAll(".trip-pick");
+		for (var i = 0; i < old.length; i++) old[i].classList.remove("trip-pick");
+		var tile = document.getElementById("tile-" + pick.a);
+		if (tile) {
+			tile.classList.add("trip-pick");
+			setTimeout(function () { tile.classList.remove("trip-pick"); }, 2600);
+		}
+	});
 
-			const visited = new Set(['WA','MT','OR','NV','TX','WI','MI','IN','OH','WV','FL','DC']);
-			let stateMap = {};
-			try { const s = localStorage.getItem('caitlin-map'); if (s) stateMap = JSON.parse(s); } catch(e) {}
-			states.forEach(s => { if (!(s.a in stateMap)) stateMap[s.a] = visited.has(s.a) ? 'visited' : 'none'; });
-
-			function save() { try { localStorage.setItem('caitlin-map', JSON.stringify(stateMap)); } catch(e) {} }
-
-			function getStyle(status) {
-				if (status === 'visited')  return { bg:'rgba(255,110,180,0.25)', border:'#ff6eb4', color:'#ff6eb4', shadow:'0 0 10px rgba(255,110,180,0.4)' };
-				if (status === 'wishlist') return { bg:'rgba(255,224,102,0.20)', border:'#ffe066', color:'#ffe066', shadow:'0 0 10px rgba(255,224,102,0.35)' };
-				return { bg:'rgba(255,255,255,0.08)', border:'rgba(255,255,255,0.25)', color:'rgba(255,255,255,0.75)', shadow:'none' };
-			}
-
-			function updateCounter() {
-				const c = Object.values(stateMap).filter(v => v === 'visited').length;
-				document.getElementById('map-counter').textContent = c + ' / 51 visited';
-			}
-
-			function cycle(a) {
-				const cur = stateMap[a] || 'none';
-				stateMap[a] = cur === 'none' ? 'visited' : cur === 'visited' ? 'wishlist' : 'none';
-				save(); renderTile(a); updateCounter();
-			}
-
-			function renderTile(a) {
-				const el = document.getElementById('tile-' + a);
-				if (!el) return;
-				const s = getStyle(stateMap[a]);
-				el.style.background   = s.bg;
-				el.style.borderColor  = s.border;
-				el.style.color        = s.color;
-				el.style.boxShadow    = s.shadow;
-			}
-
-			function pickNextTrip() {
-				const out = document.getElementById('next-trip-result');
-				const wishlist = states.filter(function (s) { return stateMap[s.a] === 'wishlist'; });
-				const unvisited = states.filter(function (s) { return stateMap[s.a] === 'none'; });
-				const pool = wishlist.length ? wishlist : unvisited;
-
-				if (!pool.length) {
-					out.textContent = "You have been everywhere. Show-off.";
-					return;
-				}
-
-				const pick = pool[Math.floor(Math.random() * pool.length)];
-				const lines = [
-					"Next stop: " + pick.n + ". Pack snacks.",
-					"The universe says " + pick.n + ". Your wallet disagrees.",
-					pick.n + ". Bring a charger and questionable financial judgment.",
-					"Pointing at " + pick.n + ". No further questions."
-				];
-				let msg = lines[Math.floor(Math.random() * lines.length)];
-				if (pick.a === 'HI' || pick.a === 'AK') {
-					msg = pick.n + ". Not exactly a road trip, but bold.";
-				}
-				out.textContent = msg;
-
-				document.querySelectorAll('.trip-pick').forEach(function (t) { t.classList.remove('trip-pick'); });
-				const tile = document.getElementById('tile-' + pick.a);
-				if (tile) {
-					tile.classList.add('trip-pick');
-					setTimeout(function () { tile.classList.remove('trip-pick'); }, 2600);
-				}
-			}
-			document.getElementById('next-trip-btn').addEventListener('click', pickNextTrip);
-
-			const quips = {
-				MT: "Home base. Big sky, bigger distances.",
-				MI: "Where I'm from. Yes, I will point at my hand.",
-				WI: "Cheese was probably involved.",
-				IN: "Crossroads of America, as it keeps telling everyone.",
-				OH: "Yes, it exists. Yes, I checked.",
-				WV: "Country roads, as legally required to say.",
-				DC: "Not a state. Counts anyway.",
-				FL: "No further comment.",
-				TX: "Everything is big, including the drive.",
-				NV: "Allegedly.",
-				WA: "Rain, coffee, repeat.",
-				OR: "Visited. Survived. Gas stations remain a mystery."
-			};
-			const tip = document.createElement('div');
-			tip.id = 'map-tip';
-			document.body.appendChild(tip);
-			let tipTimer = null;
-
-			function hideTip() { tip.classList.remove('show'); }
-
-			function showTip(a, e) {
-				const st = states.find(function (s) { return s.a === a; });
-				if (!st) return;
-				const status = stateMap[a];
-				let q;
-				if (status === 'visited') q = quips[a] || "Been there. Have the gas receipts.";
-				else if (status === 'wishlist') q = "On the list. Gas money pending.";
-				else if (a === 'HI' || a === 'AK') q = "Not a road trip. Probably.";
-				else q = "Not yet. Give me time and a tank of gas.";
-				tip.innerHTML = '<strong>' + st.n + '</strong><br>' + q;
-				moveTip(e);
-				tip.classList.add('show');
-				clearTimeout(tipTimer);
-				if (window.matchMedia('(hover: none)').matches) tipTimer = setTimeout(hideTip, 3000);
-			}
-
-			function moveTip(e) {
-				let x = e.clientX + 14;
-				let y = e.clientY + 16;
-				if (x + tip.offsetWidth > window.innerWidth - 8) x = e.clientX - tip.offsetWidth - 14;
-				if (y + tip.offsetHeight > window.innerHeight - 8) y = e.clientY - tip.offsetHeight - 16;
-				tip.style.left = Math.max(8, x) + 'px';
-				tip.style.top = Math.max(8, y) + 'px';
-			}
-
-			const mapEl = document.getElementById('us-map');
-			mapEl.addEventListener('mouseover', function (e) {
-				const t = e.target.closest('[id^="tile-"]');
-				if (!t) { hideTip(); return; }
-				if (t.hasAttribute('title')) t.removeAttribute('title');
-				showTip(t.id.slice(5), e);
-			});
-			mapEl.addEventListener('mousemove', function (e) {
-				if (tip.classList.contains('show')) moveTip(e);
-			});
-			mapEl.addEventListener('mouseleave', hideTip);
-
-			const grid = document.getElementById('us-map');
-			const lookup = {};
-			states.forEach(s => { lookup[s.r + '-' + s.c] = s; });
-
-			for (let r = 0; r < 9; r++) {
-				for (let c = 0; c < 11; c++) {
-					const state = lookup[r + '-' + c];
-					const cell = document.createElement('div');
-					cell.style.cssText = 'aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:clamp(7px,1.1vw,11px);font-weight:800;font-family:sans-serif;border:1.5px solid transparent;transition:transform 0.15s,box-shadow 0.15s,background 0.2s,border-color 0.2s,color 0.2s;letter-spacing:0.02em;user-select:none;';
-					if (!state) {
-						cell.style.background = 'transparent';
-						cell.style.borderColor = 'transparent';
-					} else {
-						cell.id = 'tile-' + state.a;
-						cell.textContent = state.a;
-						cell.title = state.n + ' — click to toggle';
-						cell.style.cursor = 'pointer';
-						const s = getStyle(stateMap[state.a]);
-						cell.style.background  = s.bg;
-						cell.style.borderColor = s.border;
-						cell.style.color       = s.color;
-						cell.style.boxShadow   = s.shadow;
-						cell.addEventListener('mouseenter', () => { cell.style.transform = 'scale(1.12)'; });
-						cell.addEventListener('mouseleave', () => { cell.style.transform = 'scale(1)'; });
-						cell.addEventListener('click', () => cycle(state.a));
-					}
-					grid.appendChild(cell);
-				}
-			}
-			updateCounter();
-		})();
-		</script>
-
-	<script>
-(function () {
-  const reviews = {
-    "App Creation": "Builds apps. Finishing them is a separate skill.",
-    "Time Management": "Allegedly exists.",
-    "Spending Money": "Olympic level. Gold medal, no savings.",
-    "Complaining": "Professional. Available for consultation.",
-    "Procrastination": "I'll tell you about it later.",
-    "People Person": "Great with people, from a safe distance.",
-    "Overthinking": "Already thought about this answer 14 times.",
-    "Tax Professional": "Will find you a refund. Cannot find my own receipts.",
-    "Decision Making": "Ask me again tomorrow."
-  };
-
-  document.querySelectorAll(".skill-card").forEach(function (card) {
-    const label = card.querySelector(".sk-label").textContent.trim();
-    const review = document.createElement("span");
-    review.className = "sk-review";
-    review.textContent = reviews[label] || "No comment.";
-    card.appendChild(review);
-
-    card.addEventListener("click", function () {
-      card.classList.remove("flip-anim");
-      void card.offsetWidth;
-      card.classList.toggle("flipped");
-      card.classList.add("flip-anim");
-    });
-  });
-})();
-</script>
-<script>
-(function () {
-  var btn = document.getElementById("say-hi-btn");
-  if (!btn) return;
-  var dodges = 0;
-  var messages = ["Too slow 😏", "Almost... 😬"];
-
-  btn.addEventListener("pointerenter", function () {
-    if (dodges >= 2) return;
-
-    var dx = (Math.random() * 160 - 80) + (Math.random() < 0.5 ? -50 : 50);
-    var dy = Math.random() * 60 - 30;
-
-    // keep the button on screen
-    btn.style.transform = "translate(" + dx + "px, " + dy + "px)";
-    var r = btn.getBoundingClientRect();
-    if (r.left < 8 || r.right > window.innerWidth - 8) {
-      dx = -dx;
-      btn.style.transform = "translate(" + dx + "px, " + dy + "px)";
-    }
-
-    btn.textContent = messages[dodges];
-    dodges++;
-
-    if (dodges >= 2) {
-      setTimeout(function () {
-        btn.textContent = "Okay fine. Say hi 💌";
-        btn.classList.add("tamed");
-      }, 900);
-    }
-  });
-})();
-</script>
-<script>
-(function () {
-  var excuses = {
-    "Sarcasm": "I'm not being sarcastic. Oh wait, I totally am.",
-    "Sense of Humor": "The missing 15 points are jokes that only landed in my head.",
-    "Patience": "It was 60 before you got here.",
-    "Creativity": "Used it all up on apps nobody asked for.",
-    "Music Taste": "The missing point is a guilty pleasure playlist. We do not discuss it."
-  };
-
-  var traitsBox = document.getElementById("traits");
-  if (!traitsBox) return;
-
-  var hint = document.createElement("p");
-  hint.className = "map-hint";
-  hint.textContent = "Click a trait for an explanation.";
-  traitsBox.parentNode.insertBefore(hint, traitsBox);
-
-  traitsBox.querySelectorAll(".trait-row").forEach(function (row) {
-    var name = row.querySelector(".trait-name-row span").textContent.trim();
-    var excuse = document.createElement("div");
-    excuse.className = "trait-excuse";
-    excuse.textContent = excuses[name] || "No excuse. I'm as surprised as you are.";
-    row.appendChild(excuse);
-
-    row.addEventListener("click", function () {
-      row.classList.toggle("open");
-    });
-  });
-})();
-</script>
-<script>
-(function () {
-  var btn = document.getElementById("awkward-btn");
-  var title = document.querySelector(".panel.banner h1.major");
-  var pill = document.querySelector(".panel.banner .loading-pill");
-  if (!btn || !title || !pill) return;
-
-  var node = null;
-  for (var i = 0; i < pill.childNodes.length; i++) {
-    var n = pill.childNodes[i];
-    if (n.nodeType === 3 && n.nodeValue.trim() !== "") { node = n; break; }
-  }
-  if (!node) return;
-
-  var original = { title: title.innerHTML, pill: node.nodeValue, btn: btn.textContent };
-  var level = 0;
-
-  var steps = [
-    { title: "Well...<br />This is Awk-Awkward.",
-      pill: " Okay, that made it worse. ",
-      btn: "Try again" },
-    { title: "Well... well...<br />This is Awk-Awk-Awkward.",
-      pill: " I am now sweating. ",
-      btn: "Please stop me" },
-    { title: "Well... well... well...<br />Th-this is A-A-Awkward.",
-      pill: " Nobody here is okay. ",
-      btn: "One more time?" },
-    { title: "...<br />This is Awkward.",
-      pill: " I will now stand here quietly. ",
-      btn: "Start over" }
-  ];
-
-  function shake() {
-    if (!title.animate) return;
-    title.animate(
-      [
-        { transform: "translateX(0)" },
-        { transform: "translateX(-6px)" },
-        { transform: "translateX(6px)" },
-        { transform: "translateX(-3px)" },
-        { transform: "translateX(0)" }
-      ],
-      { duration: 400, easing: "ease-in-out" }
-    );
-  }
-
-  btn.addEventListener("click", function () {
-    if (level < steps.length) {
-      title.innerHTML = steps[level].title;
-      node.nodeValue = steps[level].pill;
-      btn.textContent = steps[level].btn;
-      level++;
-      shake();
-    } else {
-      title.innerHTML = original.title;
-      node.nodeValue = original.pill;
-      btn.textContent = original.btn;
-      level = 0;
-    }
-  });
+	/* ═════════ CONTACT: the dodging "Say hi" button ═════════ */
+	var hiBtn = document.getElementById("say-hi-btn");
+	var dodges = 0;
+	var hiMessages = ["Too slow 😏", "Almost... 😬"];
+	hiBtn.addEventListener("pointerenter", function () {
+		if (dodges >= 2) return;
+		var dx = (Math.random() * 160 - 80) + (Math.random() < 0.5 ? -50 : 50);
+		var dy = Math.random() * 60 - 30;
+		hiBtn.style.transform = "translate(" + dx + "px, " + dy + "px)";
+		var rect = hiBtn.getBoundingClientRect();
+		if (rect.left < 8 || rect.right > window.innerWidth - 8) {
+			dx = -dx;
+			hiBtn.style.transform = "translate(" + dx + "px, " + dy + "px)";
+		}
+		hiBtn.textContent = hiMessages[dodges];
+		dodges++;
+		if (dodges >= 2) {
+			setTimeout(function () {
+				hiBtn.textContent = "Okay fine. Say hi 💌";
+				hiBtn.classList.add("tamed");
+			}, 900);
+		}
+	});
 })();
 </script>
 </body>
