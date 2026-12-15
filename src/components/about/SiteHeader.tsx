@@ -1,3 +1,5 @@
+import { PORTFOLIO_URL } from "./data";
+
 const links = [
   { href: "#skills", label: "Skills" },
   { href: "#flaws", label: "Flaws" },
@@ -22,6 +24,14 @@ export function SiteHeader() {
               {l.label}
             </a>
           ))}
+          <a
+            href={PORTFOLIO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-primary"
+          >
+            Portfolio ↗
+          </a>
         </nav>
       </div>
     </header>

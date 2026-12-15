@@ -11,6 +11,9 @@ const TITLE = "Well... This Is Awkward.";
 const DESCRIPTION =
   "Caitlin Akkerman's corner of the internet: skills, character flaws, a road trip map, and a few web apps.";
 
+// Your live web address, with no slash at the end. Share previews need the full address.
+const SITE_URL = "https://YOUR-SITE.vercel.app";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -19,7 +22,16 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:image", content: `${SITE_URL}/share-preview.png` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Well... This is Awkward. Caitlin Akkerman, with a mini road trip map.",
+      },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${SITE_URL}/share-preview.png` },
     ],
   }),
   component: Index,
