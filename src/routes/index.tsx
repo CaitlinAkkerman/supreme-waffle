@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Contact } from "@/components/about/Contact";
+import { EntryGate } from "@/components/about/EntryGate";
 import { Flaws } from "@/components/about/Flaws";
 import { Hero } from "@/components/about/Hero";
 import { Projects } from "@/components/about/Projects";
@@ -47,6 +48,7 @@ function Index() {
         <div className="animate-blob absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-acid/25 blur-3xl [animation-delay:-9s]" />
       </div>
 
+      <EntryGate />
       <SiteHeader />
       <main>
         <Hero />

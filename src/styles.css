@@ -208,4 +208,10 @@
 @utility animate-trip-pulse { animation: trip-pulse 0.8s ease 3; }
 
 html { scroll-behavior: smooth; }
+
+/* ── Entry game ── */
+@keyframes gate-float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(var(--dx), var(--dy)); } }
+@utility animate-gate-float { animation: gate-float var(--dur, 6s) ease-in-out infinite; }
+@keyframes gate-pop { 0% { transform: scale(1); opacity: 1; } 60% { transform: scale(1.4); opacity: 0.6; } 100% { transform: scale(0); opacity: 0; } }
+@utility animate-gate-pop { animation: gate-pop 0.35s ease-out forwards; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
